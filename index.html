@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ORDENZA — thoughtful home and lifestyle essentials for everyday living.">
+<title>ORDENZA | Home, Made Thoughtful</title>
+<style>
+:root{--ink:#20231f;--muted:#77796f;--cream:#f6f4ee;--paper:#fffefa;--olive:#69735b;--line:#e7e4db}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.announcement{background:#30382d;color:#fff;text-align:center;padding:10px 16px;font-size:11px;letter-spacing:1.5px}
+header{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;border-bottom:1px solid var(--line);background:#fffefa;position:sticky;top:0;z-index:5}
+.logo{font-family:Georgia,serif;font-size:27px;letter-spacing:5px}.nav{display:flex;gap:30px;font-size:12px;letter-spacing:1.3px;text-transform:uppercase}.cart-btn{border:1px solid var(--ink);background:transparent;padding:11px 17px;font-size:12px;letter-spacing:1px}
+.hero{min-height:560px;background:linear-gradient(90deg,rgba(24,29,23,.60),rgba(24,29,23,.08)),url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=2000&q=85') center/cover;display:flex;align-items:center;padding:8vw;color:white}
+.hero-copy{max-width:540px}.eyebrow{font-size:11px;letter-spacing:3px;text-transform:uppercase}.hero h1{font:normal clamp(48px,7vw,84px)/.98 Georgia,serif;margin:22px 0}.hero p{font-size:15px;line-height:1.8;max-width:420px;color:#f1f0e9}.primary{display:inline-block;margin-top:22px;background:#fffefa;color:#20231f;padding:16px 25px;border:0;font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+.intro{text-align:center;padding:75px 20px 45px}.intro h2{font:normal 38px Georgia,serif;margin:12px 0}.intro p{color:var(--muted);font-size:14px;line-height:1.7}
+.products{padding:25px 6vw 85px}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:25px}.section-head h2{font:normal 34px Georgia,serif;margin:0}.section-head span{font-size:11px;letter-spacing:1.5px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.product{min-width:0}.product img{width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--cream);display:block}.product h3{font:normal 18px Georgia,serif;margin:14px 0 5px}.product .desc{font-size:12px;color:var(--muted);min-height:32px;line-height:1.5}.price-row{display:flex;align-items:center;justify-content:space-between;margin-top:12px}.price{font-size:13px}.add{border:1px solid var(--ink);background:transparent;padding:9px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase}.add:hover,.cart-btn:hover{background:var(--ink);color:white}
+.story{background:var(--cream);display:grid;grid-template-columns:1fr 1fr;align-items:center}.story img{width:100%;height:430px;object-fit:cover}.story-copy{padding:8vw}.story-copy h2{font:normal 42px/1.1 Georgia,serif;margin:15px 0}.story-copy p{font-size:14px;line-height:1.9;color:#66695f}
+.newsletter{text-align:center;padding:75px 20px}.newsletter h2{font:normal 36px Georgia,serif;margin:10px}.newsletter p{font-size:13px;color:var(--muted)}.newsletter form{display:flex;max-width:430px;margin:25px auto 0}.newsletter input{flex:1;min-width:0;padding:14px;border:1px solid var(--line);background:white}.newsletter button{background:var(--ink);color:white;border:0;padding:0 20px;font-size:11px;letter-spacing:1px}
+footer{background:#30382d;color:white;padding:45px 6vw;display:flex;justify-content:space-between;gap:30px;align-items:center}.foot-logo{font:26px Georgia,serif;letter-spacing:4px}footer p{font-size:11px;color:#d0d2c9;line-height:1.7}
+.drawer-backdrop{position:fixed;inset:0;background:#0007;z-index:9;display:none}.drawer{position:fixed;right:0;top:0;height:100%;width:min(430px,100%);background:var(--paper);z-index:10;padding:25px;transform:translateX(105%);transition:.25s;overflow:auto}.drawer.open{transform:translateX(0)}.drawer-backdrop.open{display:block}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:15px}.drawer-head h2{font:normal 27px Georgia,serif}.close{border:0;background:transparent;font-size:25px}.cart-item{display:flex;gap:15px;padding:18px 0;border-bottom:1px solid var(--line)}.cart-item img{width:75px;height:90px;object-fit:cover}.cart-item h4{font:normal 16px Georgia,serif;margin:3px 0 8px}.cart-item small{color:var(--muted)}.qty{display:flex;gap:10px;align-items:center;margin-top:10px}.qty button{background:none;border:1px solid var(--line);width:25px;height:25px}.total{display:flex;justify-content:space-between;padding:22px 0;font-size:14px}.checkout{width:100%;padding:15px;background:var(--ink);color:white;border:0;font-size:11px;letter-spacing:1.5px}.empty{padding:35px 0;color:var(--muted);font-size:14px}.note{font-size:11px;color:var(--muted);line-height:1.6;margin-top:12px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.nav{gap:14px}.story{grid-template-columns:1fr}.story img{height:320px}.story-copy{padding:45px 8vw}}
+@media(max-width:560px){header{padding:0 5vw;height:68px}.logo{font-size:22px}.nav{display:none}.hero{min-height:500px;padding:9vw}.hero h1{font-size:55px}.intro{padding:55px 20px 25px}.products{padding:25px 5vw 60px}.grid{gap:20px 12px}.section-head h2{font-size:29px}.product h3{font-size:16px}.add{padding:8px}.newsletter{padding:55px 20px}footer{display:block}footer p{max-width:300px}}
+</style>
+</head>
+<body>
+<div class="announcement">A MORE THOUGHTFUL HOME STARTS HERE</div>
+<header>
+  <a class="logo" href="#">ORDENZA</a>
+  <nav class="nav"><a href="#shop">Shop</a><a href="#story">Our philosophy</a><a href="#contact">Contact</a></nav>
+  <button class="cart-btn" onclick="openCart()">BAG (<span id="cartCount">0</span>)</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy"><div class="eyebrow">THE EVERYDAY, ELEVATED</div><h1>Make room<br>for better living.</h1><p>Considered home and lifestyle essentials that bring calm, function and a little beauty to the everyday.</p><a class="primary" href="#shop">Explore the collection</a></div>
+</section>
+<section class="intro"><div class="eyebrow" style="color:var(--olive)">WELCOME TO ORDENZA</div><h2>Less clutter. More living.</h2><p>Useful pieces, timeless details and thoughtful design —<br>made to feel at home in your home.</p></section>
+<section class="products" id="shop">
+ <div class="section-head"><h2>Shop the edit</h2><span>THE ORDENZA COLLECTION</span></div>
+ <div class="grid" id="productGrid"></div>
+</section>
+<section class="story" id="story">
+ <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85" alt="Warm, minimal living space">
+ <div class="story-copy"><div class="eyebrow" style="color:var(--olive)">A SIMPLER WAY TO LIVE</div><h2>Thoughtful by nature.<br>Beautiful by design.</h2><p>ORDENZA is built around a simple idea: the things we bring into our spaces should earn their place. We celebrate practical design, calm spaces and everyday details that make life feel a little more considered.</p><a class="primary" style="background:var(--ink);color:white" href="#shop">Discover ORDENZA</a></div>
+</section>
+<section class="newsletter" id="contact"><div class="eyebrow" style="color:var(--olive)">STAY IN THE LOOP</div><h2>A little more inspiration.</h2><p>Get updates on new finds and thoughtful living.</p><form onsubmit="event.preventDefault();alert('Thanks for your interest! Connect an email marketing service to collect subscribers.');"><input type="email" placeholder="Your email address" required><button type="submit">SIGN UP</button></form></section>
+</main>
+<footer><div><div class="foot-logo">ORDENZA</div><p>Home and lifestyle, thoughtfully considered.<br>© <span id="year"></span> ORDENZA. All rights reserved.</p></div><p>CONTACT<br>Replace this line with your business email<br>Canada</p></footer>
+<div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div>
+<aside class="drawer" id="drawer"><div class="drawer-head"><h2>Your bag</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartItems"></div><div class="total"><strong>Subtotal</strong><strong id="subtotal">$0.00 CAD</strong></div><button class="checkout" onclick="checkout()">CONTINUE TO ORDER</button><p class="note">Demo storefront: checkout is not connected to payment processing yet. Add your business contact details and connect a payment provider before accepting real orders.</p></aside>
+<script>
+const products=[
+{id:1,name:"Linen Storage Basket",desc:"A soft, versatile home organizer.",price:34.00,img:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=800&q=85"},
+{id:2,name:"Ceramic Table Vase",desc:"A quiet accent for shelves and tables.",price:28.00,img:"https://images.unsplash.com/photo-1578500494198-246f612d3b3d?auto=format&fit=crop&w=800&q=85"},
+{id:3,name:"Natural Wood Tray",desc:"Everyday serving with a warm finish.",price:39.00,img:"https://images.unsplash.com/photo-1603199506016-b9a594b593c0?auto=format&fit=crop&w=800&q=85"},
+{id:4,name:"Minimalist Desk Lamp",desc:"A clean silhouette for focused spaces.",price:59.00,img:"https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=85"}
+];
+let cart=[];
+const money=n=>new Intl.NumberFormat('en-CA',{style:'currency',currency:'CAD'}).format(n);
+document.getElementById('year').textContent=new Date().getFullYear();
+document.getElementById('productGrid').innerHTML=products.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy"><h3>${p.name}</h3><div class="desc">${p.desc}</div><div class="price-row"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">Add to bag</button></div></article>`).join('');
+function addToCart(id){let item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({...products.find(x=>x.id===id),qty:1});renderCart();openCart()}
+function renderCart(){document.getElementById('cartCount').textContent=cart.reduce((s,x)=>s+x.qty,0);document.getElementById('cartItems').innerHTML=cart.length?cart.map(x=>`<div class="cart-item"><img src="${x.img}" alt=""><div style="flex:1"><h4>${x.name}</h4><small>${money(x.price)}</small><div class="qty"><button onclick="changeQty(${x.id},-1)">−</button>${x.qty}<button onclick="changeQty(${x.id},1)">+</button></div></div></div>`).join(''):'<p class="empty">Your bag is currently empty.</p>';document.getElementById('subtotal').textContent=money(cart.reduce((s,x)=>s+x.price*x.qty,0))}
+function changeQty(id,n){let x=cart.find(i=>i.id===id);if(x){x.qty+=n;if(x.qty<=0)cart=cart.filter(i=>i.id!==id)}renderCart()}
+function openCart(){document.getElementById('drawer').classList.add('open');document.getElementById('backdrop').classList.add('open')}
+function closeCart(){document.getElementById('drawer').classList.remove('open');document.getElementById('backdrop').classList.remove('open')}
+function checkout(){if(!cart.length){alert('Your bag is empty.');return}let lines=cart.map(x=>`${x.name} x ${x.qty} — ${money(x.price*x.qty)}`).join('%0D%0A');let body=`Hello ORDENZA,%0D%0AI would like to place an order:%0D%0A${lines}%0D%0ASubtotal: ${money(cart.reduce((s,x)=>s+x.price*x.qty,0))}%0D%0A%0D%0AMy name:%0D%0AMy shipping address:%0D%0AMy phone:`;window.location.href='mailto:YOUR-EMAIL@example.com?subject=ORDENZA%20Order&body='+body}
+renderCart();
+</script>
+</body></html>
